@@ -1,0 +1,6 @@
+#!/bin/bash
+# This script runs the unit and integration tests for the recursive-descent-ast-parser-bytecode-vm project.
+
+cd tests/
+grep -r "TEST" . | cut -d':' -f1 | xargs bash -c '
+test_file=$0; echo $test_file; python3 $test_file'
